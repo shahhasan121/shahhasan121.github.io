@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shah Hasan — Precision Agricultural Engineering · Deep Learning · Remote Sensing · Agentic AI</title>
+<meta name="description" content="Precision agricultural engineering student specialized in deep learning, computer vision, remote sensing, and agentic AI workflows for crop disease decisions." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#FFFFFF; --bg2:#F2F6EF; --panel:#FFFFFF; --panel2:#F1F5EC;
+    --line:#E4EADF; --line2:#CFDAC7;
+    --ink:#11180F; --ink-soft:#4C5A4E; --ink-dim:#86958A;
+    --violet:#6A4C93; --rust:#C0432E; --amber:#CF8A1C; --green:#2F7D43; --veg:#5FA52A; --accent:#2F7D43; --cyan:#1E8FA0;
+    --glow:0 1px 0 rgba(228,234,223,.9), 0 22px 44px -30px rgba(30,70,40,.4);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background-image:linear-gradient(rgba(20,40,20,.030) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,20,.030) 1px,transparent 1px);background-size:30px 30px;}
+  ::selection{background:rgba(47,125,67,.18);}
+  a{color:inherit;text-decoration:none;}
+  canvas{display:block;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:11px clamp(14px,4vw,48px);background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav .brand{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;white-space:nowrap;}
+  .nav .brand b{color:var(--accent);font-weight:600;}
+  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);
+    background:transparent;border:1px solid transparent;border-radius:9px;padding:8px 13px;cursor:pointer;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:7px;}
+  .tab:hover{color:var(--ink);background:var(--panel2);}
+  .tab.on{color:var(--accent);border-color:var(--line2);background:var(--panel2);}
+  .tab i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7;}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,5vw,56px);}
+  .screen{padding:104px 0 70px;min-height:100vh;animation:tabIn .5s cubic-bezier(.2,.7,.2,1);}
+  @keyframes tabIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px;flex-wrap:wrap;}
+  .sec-head .idx{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-dim);letter-spacing:.1em;}
+  .sec-head h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,4vw,40px);margin:0;letter-spacing:-.01em;}
+  .lead-p{color:var(--ink-soft);max-width:700px;font-size:16px;margin:0 0 34px;}
+
+  .hero-grid{display:grid;grid-template-columns:0.84fr 1.16fr;gap:clamp(28px,4vw,56px);align-items:center;}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:30px;}}
+  .hero h1{position:relative;font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em;font-size:clamp(40px,7vw,76px);line-height:1.0;margin:14px 0 0;text-wrap:balance;
+    background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,var(--green) 50%,var(--ink) 60%,var(--ink) 100%);
+    background-size:280% 100%;background-position:140% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:nameSheen 1.5s cubic-bezier(.4,.1,.2,1) .55s 1 forwards;}
+  @keyframes nameSheen{from{background-position:140% 0;}to{background-position:-40% 0;}}
+
+  .hero-copy>*{opacity:0;animation:heroRise .7s cubic-bezier(.2,.7,.2,1) forwards;}
+  .hero-copy>*:nth-child(1){animation-delay:.06s;}
+  .hero-copy>*:nth-child(2){animation-delay:.14s;}
+  .hero-copy>*:nth-child(3){animation-delay:.22s;}
+  .hero-copy>*:nth-child(4){animation-delay:.30s;}
+  .hero-copy>*:nth-child(5){animation-delay:.36s;}
+  .hero-copy>*:nth-child(6){animation-delay:.44s;}
+  .hero-copy>*:nth-child(7){animation-delay:.52s;}
+  .hero-copy>*:nth-child(8){animation-delay:.60s;}
+  @keyframes heroRise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  .hero .lede{font-size:clamp(15.5px,1.8vw,19px);color:var(--ink-soft);max-width:560px;margin:18px 0 0;line-height:1.55;}
+  .hero .lede b{color:var(--ink);font-weight:600;}
+  .ramp-strip{position:relative;height:8px;border-radius:5px;margin-top:22px;max-width:420px;overflow:hidden;
+    background:linear-gradient(90deg,var(--violet),var(--rust),var(--amber),var(--green),var(--veg),var(--violet));
+    background-size:200% 100%;box-shadow:0 4px 14px -6px rgba(47,125,67,.5);animation:rampFlow 9s linear infinite;}
+  .ramp-strip::after{content:"";position:absolute;inset:0;border-radius:5px;pointer-events:none;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.78) 50%,transparent 62%);
+    background-size:240% 100%;animation:rampSheen 3.4s ease-in-out infinite;}
+  @keyframes rampFlow{from{background-position:0% 0;}to{background-position:-200% 0;}}
+  @keyframes rampSheen{0%{background-position:120% 0;}55%,100%{background-position:-120% 0;}}
+  .ramp-lbl{display:flex;justify-content:space-between;max-width:420px;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);}
+  .badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;}
+  .badge{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.03em;
+    color:var(--ink-soft);background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:7px 13px;transition:border-color .2s,transform .2s,box-shadow .2s;}
+  .badge:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(47,125,67,.5);}
+  .badge i{width:8px;height:8px;border-radius:2px;display:inline-block;}
+  .badges .badge{opacity:0;animation:badgePop .55s cubic-bezier(.2,.7,.2,1) forwards;}
+  .badges .badge:nth-child(1){animation-delay:.52s;}
+  .badges .badge:nth-child(2){animation-delay:.60s;}
+  .badges .badge:nth-child(3){animation-delay:.68s;}
+  .badges .badge:nth-child(4){animation-delay:.76s;}
+  @keyframes badgePop{from{opacity:0;transform:translateY(9px) scale(.96);}to{opacity:1;transform:none;}}
+  .readout{display:flex;flex-direction:column;gap:6px;margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .readout span b{color:var(--accent);font-weight:600;display:inline-block;width:64px;}
+  .cta-row{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 19px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,color .2s;border:1px solid transparent;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-pri{background:var(--accent);color:#fff;box-shadow:0 10px 22px -10px rgba(47,125,67,.6);}
+  .btn-pri:hover{background:#256634;}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line2);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  .scope,.demo-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--glow);}
+  .scope-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .scope-title{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:8px;}
+  .scope-title i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2.4s infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .bands{display:flex;gap:6px;flex-wrap:wrap;}
+  .band-btn{font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 10px;border-radius:7px;border:1px solid var(--line2);background:var(--bg);color:var(--ink-soft);cursor:pointer;transition:all .18s;}
+  .band-btn:hover{border-color:var(--accent);color:var(--ink);}
+  .band-btn.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;}
+  .canvas-frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#0c100e;cursor:ew-resize;border:1px solid var(--line);}
+  .canvas-frame canvas{position:absolute;inset:0;width:100%;height:100%;}
+  .scope-foot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);flex-wrap:wrap;align-items:center;}
+  .scope-foot b{color:var(--accent);font-weight:600;}
+  .ramp{height:7px;border-radius:4px;flex:1;min-width:120px;max-width:240px;background:linear-gradient(90deg,var(--violet),var(--rust),var(--amber),var(--green),var(--veg));}
+
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:880px){.demo-grid{grid-template-columns:1fr;}}
+  .demo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;}
+  .demo-head h3{font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin:0;}
+  .demo-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);border:1px solid var(--line2);border-radius:20px;padding:3px 9px;}
+  .demo-canvas{position:relative;border-radius:11px;overflow:hidden;background:#fff;border:1px solid var(--line);}
+  .demo-canvas.sq{aspect-ratio:1/1;background:radial-gradient(120% 90% at 50% 75%,#eef3ea 0%,#ffffff 60%);}
+  .demo-canvas.wide{aspect-ratio:16/9;}
+  .demo-canvas canvas{position:absolute;inset:0;width:100%;height:100%;}
+  .demo-hint{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);margin-top:9px;}
+  .demo-hint b{color:var(--accent);font-weight:600;}
+  .slider-row{display:flex;align-items:center;gap:12px;margin-top:10px;}
+  .slider-row label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);white-space:nowrap;}
+  input[type=range]{flex:1;accent-color:var(--accent);height:4px;cursor:pointer;}
+  .stat-pill{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);border:1px solid var(--line2);border-radius:20px;padding:3px 10px;white-space:nowrap;background:var(--bg2);}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  .about-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(28px,5vw,64px);align-items:start;margin-top:30px;}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{font-size:17px;color:var(--ink-soft);margin:0 0 18px;}
+  .about-grid p b{color:var(--ink);font-weight:600;}
+  .focus-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;}
+  .focus-card h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;}
+  .focus-card ul{list-style:none;margin:0;padding:0;}
+  .focus-card li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-soft);}
+  .focus-card li:last-child{border-bottom:none;}
+  .focus-card li span{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:12px;}
+
+  .proj{display:grid;gap:16px;}
+  .proj-card{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px clamp(18px,3vw,28px);transition:border-color .25s,transform .25s,box-shadow .25s;}
+  .proj-card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 18px 36px -26px rgba(30,70,40,.5);}
+  .proj-band{width:8px;align-self:stretch;border-radius:5px;min-height:54px;}
+  .proj-card h3{font-family:'Fraunces',serif;font-weight:600;font-size:19.5px;line-height:1.25;margin:0 0 8px;}
+  .proj-card .meta{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.05em;color:var(--ink-dim);text-transform:uppercase;}
+  .proj-card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:3px 10px;}
+  .proj-year{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);white-space:nowrap;font-weight:600;}
+  @media(max-width:680px){.proj-card{grid-template-columns:6px 1fr;}.proj-year{display:none;}}
+
+  .pub-item{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);}
+  .pub-item:last-child{border-bottom:none;}
+  .pub-num{font-family:'Fraunces',serif;font-size:24px;color:var(--ink-dim);line-height:1;}
+  .pub-item h3{font-weight:600;font-size:17px;margin:0 0 6px;line-height:1.35;}
+  .pub-item .venue{font-size:14px;color:var(--ink-soft);margin:0;}
+  .pub-item .doi{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);margin-top:6px;display:inline-block;}
+  .pill{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);border-radius:20px;padding:2px 9px;color:var(--amber);margin-left:8px;vertical-align:middle;}
+
+  .exp-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px clamp(20px,3vw,30px);margin-bottom:16px;box-shadow:var(--glow);}
+  .exp-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px;}
+  .exp-card h3{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:0;}
+  .exp-card .org{font-size:14.5px;color:var(--ink-soft);margin:2px 0 16px;}
+  .exp-card .when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);white-space:nowrap;font-weight:600;}
+  .exp-card ul{margin:0;padding-left:0;list-style:none;}
+  .exp-card li{position:relative;padding:7px 0 7px 22px;font-size:15px;color:var(--ink-soft);}
+  .exp-card li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--green),var(--amber));}
+
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+  .skill-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--glow);}
+  .skill-card h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;display:flex;align-items:center;gap:8px;}
+  .skill-card h4 i{width:7px;height:7px;border-radius:2px;display:inline-block;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:13px;color:var(--ink-soft);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:5px 11px;transition:border-color .2s;}
+  .skill-card:hover .chip{border-color:var(--line2);}
+
+  .edu-item{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);}
+  .edu-item:last-child{border-bottom:none;}
+  .edu-when{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);padding-top:4px;font-weight:600;}
+  .edu-item h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:0 0 4px;}
+  .edu-item .sch{font-size:14.5px;color:var(--ink-soft);margin:0 0 10px;}
+  .edu-item .thesis{font-size:14px;color:var(--ink-dim);font-style:italic;}
+  .edu-item .thesis b{color:var(--ink-soft);font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;display:block;margin-bottom:3px;}
+  @media(max-width:600px){.edu-item{grid-template-columns:1fr;gap:8px;}}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:760px){.two{grid-template-columns:1fr;}}
+  .mini-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--glow);}
+  .mini-card h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px;}
+  .mini-card .row{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-soft);}
+  .mini-card .row:last-child{border-bottom:none;}
+  .mini-card .row b{color:var(--ink);font-weight:600;}
+  .ref-card .who{font-family:'Fraunces',serif;font-size:16px;color:var(--ink);}
+  .ref-card .what{font-size:13px;color:var(--ink-dim);}
+
+  .contact{text-align:center;border-top:1px solid var(--line);margin-top:48px;padding-top:48px;}
+  .contact h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,5vw,48px);margin:0 0 18px;}
+  .contact p{color:var(--ink-soft);max-width:540px;margin:0 auto 30px;font-size:17px;}
+  .contact .cta-row{justify-content:center;}
+  footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-dim);letter-spacing:.06em;}
+
+  /* ---- open source / github ---- */
+  .gh-bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:var(--glow);transition:border-color .25s,transform .25s,box-shadow .25s;}
+  .gh-bar:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 20px 40px -28px rgba(30,70,40,.5);}
+  .gh-ava{width:64px;height:64px;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(47,125,67,.12);object-fit:cover;flex:none;animation:ghPulse 3.6s ease-in-out infinite;}
+  @keyframes ghPulse{0%,100%{box-shadow:0 0 0 4px rgba(47,125,67,.12);}50%{box-shadow:0 0 0 7px rgba(47,125,67,.05);}}
+  .gh-id{flex:1;min-width:200px;}
+  .gh-id h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:0;}
+  .gh-id .handle{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);margin-top:2px;}
+  .gh-id p{font-size:13.5px;color:var(--ink-soft);margin:7px 0 0;}
+  .gh-stats{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+  .gh-stat{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-soft);background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:6px 12px;white-space:nowrap;}
+  .gh-stat b{color:var(--accent);font-weight:700;}
+  .gh-cta{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;transition:background .2s;}
+  .gh-bar:hover .gh-cta{background:#256634;}
+
+  .const-frame{position:relative;margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--glow);aspect-ratio:16/8;
+    background:radial-gradient(120% 110% at 50% 38%,#f3f8ef 0%,#ffffff 72%);
+    background-image:radial-gradient(120% 110% at 50% 38%,#f3f8ef 0%,#ffffff 72%),linear-gradient(rgba(20,40,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,20,.035) 1px,transparent 1px);background-size:cover,28px 28px,28px 28px;}
+  .const-frame canvas{position:absolute;inset:0;width:100%;height:100%;}
+  .const-cap{position:absolute;left:14px;bottom:12px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:var(--ink-dim);text-transform:uppercase;pointer-events:none;}
+  .const-cap b{color:var(--accent);}
+  @media(max-width:700px){.const-frame{aspect-ratio:3/4;}}
+
+  .repo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px;}
+  .repo-card{position:relative;overflow:hidden;display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--glow);
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;}
+  .repo-card:hover{transform:translateY(-5px);border-color:var(--rc);box-shadow:0 26px 48px -28px var(--rc);}
+  .repo-card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.7,.2,1);
+    background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.62) 50%,transparent 66%);}
+  .repo-card:hover::before{transform:translateX(130%);}
+  .repo-band{height:5px;background:linear-gradient(90deg,var(--rc),rgba(255,255,255,.75),var(--rc));background-size:200% 100%;animation:rampFlow 6s linear infinite;}
+  .repo-body{padding:18px 22px 20px;}
+  .repo-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .repo-card h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;line-height:1.2;margin:0;}
+  .repo-lang{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.03em;color:var(--ink-soft);white-space:nowrap;display:flex;align-items:center;gap:6px;padding-top:3px;}
+  .repo-lang i{width:9px;height:9px;border-radius:50%;background:var(--rc);box-shadow:0 0 7px var(--rc);flex:none;}
+  .repo-desc{font-size:14px;color:var(--ink-soft);margin:11px 0 0;line-height:1.5;}
+  .repo-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;}
+  .rtag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-soft);background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:3px 10px;transition:border-color .25s,color .25s;}
+  .repo-card:hover .rtag{border-color:var(--rc);}
+  .repo-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);}
+  .repo-slug{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .repo-go{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--rc);white-space:nowrap;transition:transform .25s;}
+  .repo-card:hover .repo-go{transform:translateX(3px);}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+  @media(prefers-reduced-motion:reduce){.reveal,.screen{transition:none;animation:none;opacity:1;transform:none;}
+    .hero-copy>*,.badges .badge,.ramp-strip,.ramp-strip::after,.gh-ava,.repo-band{animation:none;opacity:1;transform:none;}
+    .repo-card::before{display:none;}
+    .hero h1{animation:none;background:none;-webkit-text-fill-color:var(--ink);color:var(--ink);}
+    html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+/* ============================ hooks ============================ */
+function useReducedMotion(){
+  const[r,setR]=useState(false);
+  useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce)');const on=()=>setR(m.matches);on();m.addEventListener('change',on);return()=>m.removeEventListener('change',on);},[]);
+  return r;
+}
+function useInView(opts={threshold:.14}){
+  const ref=useRef(null);const[seen,setSeen]=useState(false);
+  useEffect(()=>{const el=ref.current;if(!el)return;const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setSeen(true);io.unobserve(el);}},opts);io.observe(el);return()=>io.disconnect();},[]);
+  return[ref,seen];
+}
+function Reveal({children,delay=0,as:Tag='div',className=''}){
+  const[ref,seen]=useInView();
+  return <Tag ref={ref} className={`reveal ${seen?'in':''} ${className}`} style={{transitionDelay:`${delay}ms`}}>{children}</Tag>;
+}
+
+/* ====================== color science ====================== */
+const NDVI_STOPS=[[0,[106,76,147]],[.28,[192,67,46]],[.52,[210,137,28]],[.76,[60,140,72]],[1,[120,180,50]]];
+const THERM_STOPS=[[0,[8,4,28]],[.25,[78,16,110]],[.5,[190,38,60]],[.7,[240,120,30]],[.85,[250,210,70]],[1,[255,255,235]]];
+const INK='#11180F', GRID='rgba(17,24,15,.12)', EDGE='rgba(17,24,15,.14)', SOFT='rgba(76,90,78,.95)';
+function lerpStops(stops,t){t=Math.max(0,Math.min(1,t));for(let i=0;i<stops.length-1;i++){const[a,ca]=stops[i],[b,cb]=stops[i+1];if(t>=a&&t<=b){const k=(t-a)/(b-a||1);return[0,1,2].map(j=>ca[j]+(cb[j]-ca[j])*k);}}return stops[stops.length-1][1];}
+function hash(x,y){const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);}
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a*(1-u)*(1-v)+b*u*(1-v)+c*(1-u)*v+d*u*v;}
+function fbm(x,y){return vnoise(x,y)*.6+vnoise(x*2.1,y*2.1)*.3+vnoise(x*4.3,y*4.3)*.1;}
+function hexA(hex,a){const h=hex.replace('#','');const n=parseInt(h,16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+/* ============ multispectral orchard viewer ============ */
+const RES_W=300,RES_H=188;
+function buildReflectance(){
+  const rows=6,cols=9,trees=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const jx=(hash(r,c)-.5)*.04,jy=(hash(c,r)-.5)*.04;
+    const u=(c+.5)/cols+(r%2?.5/cols:0)+jx,v=(r+.5)/rows+jy;
+    let vigor=.62+fbm(r*1.7+9,c*1.7+3)*.45;const diseased=hash(r*3+1,c*3+7)>.74;if(diseased)vigor*=.36;
+    trees.push({u,v,r:.052+hash(c+2,r+5)*.018,vigor:Math.max(.05,Math.min(1,vigor)),diseased});
+  }
+  const R=new Float32Array(RES_W*RES_H),G=new Float32Array(RES_W*RES_H),B=new Float32Array(RES_W*RES_H),N=new Float32Array(RES_W*RES_H),M=new Float32Array(RES_W*RES_H);
+  for(let y=0;y<RES_H;y++)for(let x=0;x<RES_W;x++){
+    const i=y*RES_W+x,u=x/RES_W,v=y/RES_H;let best=1e9,bt=null;
+    for(const t of trees){const d=Math.hypot((u-t.u)*1.55,v-t.v);if(d<best){best=d;bt=t;}}
+    const crown=bt?Math.max(0,1-best/bt.r):0;const canopy=Math.min(1,Math.pow(crown,.8))*(0.85+fbm(u*60,v*60)*0.3);
+    let h=bt?bt.vigor:0;h=h*(0.8+fbm(u*90+5,v*90)*0.4);
+    if(bt&&bt.diseased){const ring=Math.max(0,1-Math.abs(best/bt.r-.6)*5);h-=ring*.3;}
+    h=Math.max(0,Math.min(1,h));
+    const cNIR=0.34+0.5*h,cR=0.20-0.12*h+fbm(u*120,v*120)*0.03,cG=0.17+0.12*h,cB=0.09+0.04*h;
+    const sn=fbm(u*40,v*40),sR=0.32+sn*0.06,sG=0.25+sn*0.05,sB=0.17+sn*0.04,sNIR=0.30+sn*0.05;
+    const m=Math.min(1,canopy);
+    R[i]=cR*m+sR*(1-m);G[i]=cG*m+sG*(1-m);B[i]=cB*m+sB*(1-m);N[i]=cNIR*m+sNIR*(1-m);M[i]=m;
+  }
+  return{R,G,B,N,M};
+}
+function renderBand(ctx,data,band,phase){
+  const{R,G,B,N,M}=data;const img=ctx.createImageData(RES_W,RES_H);const px=img.data;let ndSum=0,ndN=0;
+  for(let i=0;i<RES_W*RES_H;i++){
+    const r=R[i],g=G[i],b=B[i],n=N[i],m=M[i];const nd=(n-r)/(n+r+1e-5);if(m>.45){ndSum+=nd;ndN++;}
+    let cr,cg,cb;
+    if(band==='rgb'){cr=r*255*1.35;cg=g*255*1.5;cb=b*255*1.6;}
+    else if(band==='cir'){cr=n*255*1.25;cg=r*255*1.4;cb=g*255*1.5;}
+    else if(band==='ndvi'){const c=lerpStops(NDVI_STOPS,(nd+0.15)/1.05);cr=c[0];cg=c[1];cb=c[2];}
+    else if(band==='thermal'){let temp=1-Math.max(0,Math.min(1,(nd+0.15)/1.05));temp=temp*0.85+(1-m)*0.12+fbm(i%RES_W*0.4,(i/RES_W|0)*0.4)*0.08;const c=lerpStops(THERM_STOPS,temp);cr=c[0];cg=c[1];cb=c[2];}
+    else{const base=(r*0.5+g*0.6+b*0.4)*255*0.7;cr=cg=cb=base;if(m>.5&&nd<0.32){const a=0.55+0.35*Math.sin(phase*3.2);cr=base*(1-a)+201*a;cg=base*(1-a)+52*a;cb=base*(1-a)+46*a;}}
+    const p=i*4;px[p]=cr;px[p+1]=cg;px[p+2]=cb;px[p+3]=255;
+  }
+  return{img,ndvi:ndN?ndSum/ndN:0};
+}
+function MultispectralViewer({reduce,onStats}){
+  const trueRef=useRef(null),bandRef=useRef(null),viewRef=useRef(null);
+  const[band,setBand]=useState('ndvi');const dataRef=useRef(null);const splitRef=useRef(0.42);const dragRef=useRef(false);
+  useEffect(()=>{
+    dataRef.current=buildReflectance();
+    const t=document.createElement('canvas');t.width=RES_W;t.height=RES_H;trueRef.current=t.getContext('2d');
+    const bd=document.createElement('canvas');bd.width=RES_W;bd.height=RES_H;bandRef.current=bd.getContext('2d');
+    const{img}=renderBand(trueRef.current,dataRef.current,'rgb',0);trueRef.current.putImageData(img,0,0);
+  },[]);
+  const drawBand=useCallback((phase)=>{if(!dataRef.current||!bandRef.current)return;const{img,ndvi}=renderBand(bandRef.current,dataRef.current,band,phase);bandRef.current.putImageData(img,0,0);onStats&&onStats({ndvi,band});},[band,onStats]);
+  useEffect(()=>{if(band!=='disease')drawBand(0);},[band,drawBand]);
+  useEffect(()=>{
+    const view=viewRef.current;if(!view)return;const ctx=view.getContext('2d');let raf,t0=performance.now();
+    function size(){const dpr=Math.min(devicePixelRatio||1,2);view.width=view.clientWidth*dpr;view.height=view.clientHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+    size();const ro=new ResizeObserver(size);ro.observe(view);
+    function loop(now){
+      const tt=(now-t0)/1000;if(band==='disease')drawBand(tt);
+      const W=view.clientWidth,H=view.clientHeight;ctx.imageSmoothingEnabled=true;
+      ctx.drawImage(bandRef.current.canvas,0,0,W,H);
+      const sx=splitRef.current*W;ctx.save();ctx.beginPath();ctx.rect(0,0,sx,H);ctx.clip();ctx.drawImage(trueRef.current.canvas,0,0,W,H);ctx.restore();
+      ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(sx-1,0,2,H);
+      ctx.beginPath();ctx.arc(sx,H/2,11,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='rgba(47,125,67,.9)';ctx.stroke();
+      ctx.fillStyle='rgba(47,125,67,.95)';ctx.font='9px monospace';ctx.textAlign='center';ctx.fillText('◄ ►',sx,H/2+3);
+      ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=4;
+      ctx.textAlign='left';ctx.fillStyle='rgba(255,255,255,.95)';ctx.font='10px monospace';ctx.fillText('TRUE COLOR',10,18);
+      ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,.97)';ctx.fillText(({rgb:'RGB',cir:'NIR · CIR',ndvi:'NDVI',thermal:'THERMAL',disease:'DISEASE MASK'})[band],W-10,18);
+      ctx.shadowBlur=0;
+      if(!reduce){const scan=((tt*0.14)%1.25)*W;const grad=ctx.createLinearGradient(scan-50,0,scan+6,0);grad.addColorStop(0,'rgba(255,255,255,0)');grad.addColorStop(1,'rgba(255,255,255,.4)');ctx.fillStyle=grad;ctx.fillRect(scan-50,0,56,H);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(scan,0,1.4,H);}
+      raf=requestAnimationFrame(loop);
+    }
+    raf=requestAnimationFrame(loop);return()=>{cancelAnimationFrame(raf);ro.disconnect();};
+  },[band,reduce,drawBand]);
+  const onDown=e=>{dragRef.current=true;onMove(e);};
+  const onMove=e=>{if(!dragRef.current||!viewRef.current)return;const r=viewRef.current.getBoundingClientRect();const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;splitRef.current=Math.max(0.04,Math.min(0.96,cx/r.width));};
+  const onUp=()=>{dragRef.current=false;};
+  useEffect(()=>{window.addEventListener('pointerup',onUp);window.addEventListener('pointermove',onMove);return()=>{window.removeEventListener('pointerup',onUp);window.removeEventListener('pointermove',onMove);};},[]);
+  const BANDS=[['rgb','RGB'],['cir','NIR'],['ndvi','NDVI'],['thermal','THERMAL'],['disease','DISEASE']];
+  return(
+    <div className="scope">
+      <div className="scope-bar"><div className="scope-title"><i/>UAV Multispectral · Pecan Orchard</div>
+        <div className="bands">{BANDS.map(([k,l])=><button key={k} className={`band-btn ${band===k?'on':''}`} onClick={()=>setBand(k)}>{l}</button>)}</div>
+      </div>
+      <div className="canvas-frame" onPointerDown={onDown} onTouchStart={onDown}><canvas ref={viewRef} aria-label="Interactive multispectral orchard imagery; drag to compare bands."/></div>
+      <div className="scope-foot"><span>drag divider ↔ compare</span><div className="ramp"/><span>µ NDVI <b id="ndviReadout">—</b></span></div>
+    </div>
+  );
+}
+
+/* ============ spectral signature chart ============ */
+const WL=[400,450,500,550,570,620,670,700,720,750,800,850,900];
+const HEALTHY=[.035,.04,.05,.13,.11,.06,.045,.10,.28,.46,.50,.50,.49];
+const STRESSED=[.045,.05,.06,.10,.11,.10,.13,.16,.24,.30,.30,.29,.28];
+function sampleRefl(stress,wl){
+  let v0,v1;for(let i=0;i<WL.length-1;i++){if(wl>=WL[i]&&wl<=WL[i+1]){const k=(wl-WL[i])/(WL[i+1]-WL[i]);v0=HEALTHY[i]+(HEALTHY[i+1]-HEALTHY[i])*k;v1=STRESSED[i]+(STRESSED[i+1]-STRESSED[i])*k;break;}}
+  if(v0===undefined){v0=HEALTHY[HEALTHY.length-1];v1=STRESSED[STRESSED.length-1];}
+  return v0*(1-stress)+v1*stress;
+}
+function SpectralSignature({reduce}){
+  const ref=useRef(null);const[stress,setStress]=useState(0.0);const[appear,setAppear]=useState(reduce?1:0);
+  useEffect(()=>{if(reduce){setAppear(1);return;}let raf,s=0;const go=()=>{s+=0.03;setAppear(Math.min(1,s));if(s<1)raf=requestAnimationFrame(go);};raf=requestAnimationFrame(go);return()=>cancelAnimationFrame(raf);},[reduce]);
+  useEffect(()=>{
+    const cv=ref.current;if(!cv)return;const ctx=cv.getContext('2d');
+    function size(){const dpr=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+    size();const ro=new ResizeObserver(()=>{size();draw();});ro.observe(cv);
+    function X(wl,W){return 44+(wl-400)/(900-400)*(W-58);}
+    function Y(r,H){return H-30-r*(H-50)/0.55;}
+    function draw(){
+      const W=cv.clientWidth,H=cv.clientHeight;ctx.clearRect(0,0,W,H);
+      const regions=[[400,500,'rgba(60,90,180,.10)','B'],[500,580,'rgba(60,140,72,.12)','G'],[580,680,'rgba(192,67,46,.10)','R'],[680,740,'rgba(207,138,28,.14)','RE'],[740,900,'rgba(95,165,42,.12)','NIR']];
+      ctx.font='9px JetBrains Mono, monospace';
+      regions.forEach(([a,b,col,lab])=>{const x0=X(a,W),x1=X(b,W);ctx.fillStyle=col;ctx.fillRect(x0,16,x1-x0,H-46);ctx.fillStyle=SOFT;ctx.textAlign='center';ctx.fillText(lab,(x0+x1)/2,28);});
+      ctx.strokeStyle=GRID;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(44,16);ctx.lineTo(44,H-30);ctx.lineTo(W-14,H-30);ctx.stroke();
+      ctx.fillStyle=SOFT;ctx.textAlign='center';[400,500,600,700,800,900].forEach(w=>ctx.fillText(w,X(w,W),H-16));
+      ctx.save();ctx.translate(14,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('Reflectance',0,0);ctx.restore();
+      function curve(stressVal,color,width,fade){
+        ctx.beginPath();let first=true;
+        for(let wl=400;wl<=400+(900-400)*appear;wl+=4){const r=sampleRefl(stressVal,wl);const x=X(wl,W),y=Y(r,H);if(first){ctx.moveTo(x,y);first=false;}else ctx.lineTo(x,y);}
+        ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=fade;ctx.stroke();ctx.globalAlpha=1;
+      }
+      curve(0,'rgba(60,140,72,.28)',1.5,1);
+      curve(stress,'#2F7D43',2.8,1);
+      [[670,'#C0432E'],[800,'#2F7D43']].forEach(([wl,c])=>{const r=sampleRefl(stress,wl);if(400+(900-400)*appear>=wl){ctx.beginPath();ctx.arc(X(wl,W),Y(r,H),3.5,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();}});
+    }
+    draw();let raf2=requestAnimationFrame(function l(){draw();raf2=requestAnimationFrame(l);});
+    return()=>{ro.disconnect();cancelAnimationFrame(raf2);};
+  },[stress,appear]);
+  const red=sampleRefl(stress,670),nir=sampleRefl(stress,800);const ndvi=((nir-red)/(nir+red)).toFixed(3);
+  return(
+    <div className="demo-card">
+      <div className="demo-head"><h3>Spectral Signature</h3><span className="demo-tag">drag stress ↓</span></div>
+      <div className="demo-canvas wide"><canvas ref={ref} aria-label="Vegetation reflectance curve across wavelengths."/></div>
+      <div className="slider-row">
+        <label>HEALTHY</label>
+        <input type="range" min="0" max="1" step="0.01" value={stress} onChange={e=>setStress(parseFloat(e.target.value))}/>
+        <label>STRESSED</label>
+        <span className="stat-pill">NDVI {ndvi}</span>
+      </div>
+      <div className="demo-hint">As stress rises, the <b>red-edge collapses</b> and the NIR plateau drops — the signal multispectral disease detection exploits.</div>
+    </div>
+  );
+}
+
+/* ============ 3D point-cloud tree ============ */
+function PointCloudCanopy({reduce}){
+  const mount=useRef(null);
+  useEffect(()=>{
+    const el=mount.current;if(!el||!window.THREE)return;const THREE=window.THREE;
+    const W=el.clientWidth,H=el.clientHeight;const scene=new THREE.Scene();
+    const cam=new THREE.PerspectiveCamera(46,W/H,0.1,100);cam.position.set(0,1.7,6.0);cam.lookAt(0,0.8,0);
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W,H);el.appendChild(renderer.domElement);
+    const group=new THREE.Group();scene.add(group);
+    const wood=[],woodC=[],fol=[],folC=[];
+    function ramp(t){const c=lerpStops(NDVI_STOPS,Math.max(0,Math.min(1,t)));return[c[0]/255,c[1]/255,c[2]/255];}
+    function woodCol(b,arr){arr.push(0.36*b,0.24*b,0.14*b);}
+    function branch(p0,dir,len,rad,depth,vig,stressed){
+      const seg=Math.max(6,Math.floor(len*26));
+      const end=[p0[0]+dir[0]*len,p0[1]+dir[1]*len,p0[2]+dir[2]*len];
+      for(let i=0;i<seg;i++){const t=i/seg;
+        wood.push(p0[0]+(end[0]-p0[0])*t+(Math.random()-.5)*rad*1.2,p0[1]+(end[1]-p0[1])*t+(Math.random()-.5)*rad*0.6,p0[2]+(end[2]-p0[2])*t+(Math.random()-.5)*rad*1.2);
+        woodCol(0.85+t*0.2,woodC);}
+      if(depth<=0){
+        const n=stressed?70:120;const spread=0.34*(0.7+vig*0.5);
+        for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rr=Math.pow(Math.random(),0.45)*spread;
+          const fx=end[0]+rr*Math.sin(ph)*Math.cos(a),fy=end[1]+rr*Math.cos(ph)*0.9+0.04,fz=end[2]+rr*Math.sin(ph)*Math.sin(a);
+          fol.push(fx,fy,fz);const hf=Math.max(0,Math.min(1,fy/2.2));const idx=stressed?hf*0.5:0.42+hf*0.55;const c=ramp(idx+(Math.random()-.5)*0.18);folC.push(c[0],c[1],c[2]);}
+        return;
+      }
+      const nb=2+(Math.random()<0.55?1:0);
+      for(let b=0;b<nb;b++){const yaw=(b/nb)*Math.PI*2+Math.random()*0.7;const pitch=0.35+Math.random()*0.5;
+        const nd=[dir[0]*0.45+Math.cos(yaw)*pitch,Math.max(0.2,dir[1]*0.6+0.4),dir[2]*0.45+Math.sin(yaw)*pitch];const m=Math.hypot(nd[0],nd[1],nd[2])||1;nd[0]/=m;nd[1]/=m;nd[2]/=m;
+        branch(end,nd,len*(0.62+Math.random()*0.18),rad*0.66,depth-1,vig,stressed);}
+    }
+    function buildTree(cx,cz,vig,stressed){
+      const trunkH=0.85+vig*0.5,trunkR=0.07;const tp=Math.floor(trunkH*150);
+      for(let i=0;i<tp;i++){const t=i/tp,y=t*trunkH,r=trunkR*(1-t*0.45),a=Math.random()*Math.PI*2,rr=Math.sqrt(Math.random())*r;
+        wood.push(cx+Math.cos(a)*rr,y,cz+Math.sin(a)*rr);woodCol(0.7+t*0.2,woodC);}
+      const top=[cx,trunkH,cz];const nMain=4+Math.floor(Math.random()*2);
+      for(let b=0;b<nMain;b++){const yaw=(b/nMain)*Math.PI*2+Math.random()*0.5;const pitch=0.55+Math.random()*0.35;
+        const dir=[Math.cos(yaw)*pitch,0.85,Math.sin(yaw)*pitch];const m=Math.hypot(dir[0],dir[1],dir[2]);dir[0]/=m;dir[1]/=m;dir[2]/=m;
+        branch(top,dir,0.55+vig*0.3,0.045,2,vig,stressed);}
+      branch(top,[0,1,0],0.34,0.04,1,vig,stressed);
+    }
+    const trees=[[-1.4,-1.0,.98],[1.4,-1.0,.72],[-1.4,1.5,.9],[1.4,1.5,1.0]];
+    trees.forEach(([cx,cz,vig])=>buildTree(cx,cz,vig,vig<0.78));
+    for(let i=0;i<1500;i++){const x=(Math.random()-.5)*8,z=(Math.random()-.5)*8;wood.push(x,(Math.random()-.5)*0.03,z);const s=0.5+Math.random()*0.15;woodC.push(0.62*s+0.2,0.56*s+0.2,0.42*s+0.16);}
+    function makePoints(p,c,size){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return new THREE.Points(g,new THREE.PointsMaterial({size,vertexColors:true,sizeAttenuation:true,transparent:true,opacity:0.96}));}
+    group.add(makePoints(wood,woodC,0.05));
+    group.add(makePoints(fol,folC,0.038));
+    group.rotation.x=-0.1;
+    let drag=false,px=0,py=0,ry=0,rx=-0.1,vy=0.0028;
+    const dn=e=>{drag=true;px=e.clientX;py=e.clientY;};const mv=e=>{if(!drag)return;ry+=(e.clientX-px)*0.008;rx+=(e.clientY-py)*0.006;rx=Math.max(-0.6,Math.min(0.3,rx));px=e.clientX;py=e.clientY;};const up=()=>drag=false;
+    el.addEventListener('pointerdown',dn);window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+    let raf;function loop(){if(!drag&&!reduce)ry+=vy;group.rotation.y=ry;group.rotation.x=rx;renderer.render(scene,cam);raf=requestAnimationFrame(loop);}loop();
+    const ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;cam.aspect=w/h;cam.updateProjectionMatrix();renderer.setSize(w,h);});ro.observe(el);
+    return()=>{cancelAnimationFrame(raf);ro.disconnect();el.removeEventListener('pointerdown',dn);window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);renderer.dispose();if(renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);};
+  },[reduce]);
+  return <div ref={mount} style={{position:'absolute',inset:0}}/>;
+}
+
+/* ============ multimodal fusion network ============ */
+function FusionNetwork({reduce}){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const cv=ref.current;if(!cv)return;const ctx=cv.getContext('2d');
+    function size(){const dpr=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+    size();const ro=new ResizeObserver(size);ro.observe(cv);
+    const inputs=[['RGB','#C0432E'],['Multispectral','#2F7D43'],['Thermal','#CF8A1C'],['3D Points','#6A4C93']];
+    const outs=[['Healthy','#2F7D43'],['Mild','#CF8A1C'],['Severe','#C0432E']];
+    let pulses=[],raf,acc=0,last=0;
+    function layout(){const W=cv.clientWidth,H=cv.clientHeight;
+      const xIn=W*0.13,xEnc=W*0.40,xFus=W*0.66,xOut=W*0.88;
+      const inN=inputs.map((d,i)=>({x:xIn,y:H*(0.2+0.6*i/(inputs.length-1))}));
+      const encN=inputs.map((d,i)=>({x:xEnc,y:H*(0.2+0.6*i/(inputs.length-1))}));
+      const fus={x:xFus,y:H*0.5};const outN=outs.map((d,i)=>({x:xOut,y:H*(0.28+0.44*i/(outs.length-1))}));
+      return{inN,encN,fus,outN,W,H};
+    }
+    let L=layout();const ro2=new ResizeObserver(()=>L=layout());ro2.observe(cv);
+    function spawn(){const i=Math.floor(Math.random()*inputs.length);pulses.push({stage:0,i,t:0,c:inputs[i][1]});}
+    function node(n,r,c,big){ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);ctx.fillStyle=big?'rgba(47,125,67,.12)':'#ffffff';ctx.fill();ctx.lineWidth=big?2.4:1.6;ctx.strokeStyle=c;ctx.shadowBlur=big?14:6;ctx.shadowColor=c;ctx.stroke();ctx.shadowBlur=0;}
+    function draw(now){
+      const dt=Math.min(40,now-last);last=now;const{inN,encN,fus,outN,W,H}=L;ctx.clearRect(0,0,W,H);
+      ctx.lineWidth=1.2;ctx.strokeStyle=EDGE;
+      inN.forEach((n,i)=>{ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(encN[i].x,encN[i].y);ctx.stroke();ctx.beginPath();ctx.moveTo(encN[i].x,encN[i].y);ctx.lineTo(fus.x,fus.y);ctx.stroke();});
+      outN.forEach(o=>{ctx.beginPath();ctx.moveTo(fus.x,fus.y);ctx.lineTo(o.x,o.y);ctx.stroke();});
+      if(!reduce){acc+=dt;if(acc>360){acc=0;spawn();}}
+      pulses=pulses.filter(p=>{p.t+=(dt/16)*0.05;let a,b;
+        if(p.stage===0){a=inN[p.i];b=encN[p.i];}else if(p.stage===1){a=encN[p.i];b=fus;}else{a=fus;b=p.out;}
+        if(p.t>=1){p.t=0;if(p.stage===0)p.stage=1;else if(p.stage===1){p.stage=2;p.out=outN[Math.floor(Math.random()*outN.length)];p.c=p.out===outN[0]?'#2F7D43':p.out===outN[1]?'#CF8A1C':'#C0432E';}else return false;return true;}
+        const x=a.x+(b.x-a.x)*p.t,y=a.y+(b.y-a.y)*p.t;ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle=p.c;ctx.shadowBlur=9;ctx.shadowColor=p.c;ctx.fill();ctx.shadowBlur=0;return true;});
+      ctx.font='10px JetBrains Mono, monospace';ctx.textAlign='center';
+      inN.forEach((n,i)=>{node(n,7,inputs[i][1]);ctx.fillStyle=INK;ctx.fillText(inputs[i][0],n.x,n.y-13);});
+      encN.forEach((n)=>node(n,9,'#1E8FA0'));ctx.fillStyle='#1E8FA0';ctx.fillText('CNN encoders',L.encN[0].x,18);
+      node(fus,16,'#2F7D43',true);ctx.fillStyle=INK;ctx.font='600 9px JetBrains Mono, monospace';ctx.fillText('TRANSFORMER',fus.x,fus.y-22);ctx.fillText('FUSION',fus.x,fus.y+3);
+      ctx.font='10px JetBrains Mono, monospace';outN.forEach((o,i)=>{node(o,7,outs[i][1]);ctx.fillStyle=outs[i][1];ctx.textAlign='left';ctx.fillText(outs[i][0],o.x+12,o.y+3);ctx.textAlign='center';});
+      raf=requestAnimationFrame(draw);
+    }
+    raf=requestAnimationFrame(draw);
+    return()=>{cancelAnimationFrame(raf);ro.disconnect();ro2.disconnect();};
+  },[reduce]);
+  return <canvas ref={ref} aria-label="Animated multimodal fusion network feeding a transformer that outputs disease severity."/>;
+}
+
+/* ============ Graph-RAG agent ============ */
+function GraphRAG({reduce}){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const cv=ref.current;if(!cv)return;const ctx=cv.getContext('2d');
+    function size(){const dpr=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+    size();const ro=new ResizeObserver(size);ro.observe(cv);
+    const nodes=[];const W=()=>cv.clientWidth,H=()=>cv.clientHeight;
+    function layout(){nodes.length=0;nodes.push({x:W()/2,y:H()/2,rad:20,c:'#2F7D43'});const total=11;
+      for(let k=0;k<total;k++){const ang=(k/total)*Math.PI*2-Math.PI/2;const rr=Math.min(W(),H())*0.36;const isDoc=k%2===0;
+        nodes.push({x:W()/2+Math.cos(ang)*rr,y:H()/2+Math.sin(ang)*rr,rad:isDoc?9:8,c:isDoc?'#CF8A1C':'#2F7D43'});}}
+    layout();const ro2=new ResizeObserver(layout);ro2.observe(cv);
+    let pulses=[],raf,acc=0,last=0;
+    function spawn(){pulses.push({from:1+Math.floor(Math.random()*(nodes.length-1)),t:0,sp:0.013+Math.random()*0.01});}
+    function loop(now){const dt=Math.min(40,now-last);last=now;ctx.clearRect(0,0,W(),H());
+      for(let i=1;i<nodes.length;i++){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[0].x,nodes[0].y);ctx.strokeStyle=EDGE;ctx.lineWidth=1.2;ctx.stroke();}
+      if(!reduce){acc+=dt;if(acc>520){acc=0;spawn();}}
+      pulses=pulses.filter(p=>{p.t+=p.sp*(dt/16);const a=nodes[p.from],b=nodes[0];const x=a.x+(b.x-a.x)*p.t,y=a.y+(b.y-a.y)*p.t;ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle=a.c;ctx.shadowBlur=10;ctx.shadowColor=a.c;ctx.fill();ctx.shadowBlur=0;return p.t<1;});
+      nodes.forEach((nd,i)=>{const pulse=i===0?(1+Math.sin(now/420)*0.12):1;ctx.beginPath();ctx.arc(nd.x,nd.y,nd.rad*pulse,0,Math.PI*2);ctx.fillStyle=i===0?'rgba(47,125,67,.12)':'#ffffff';ctx.fill();ctx.lineWidth=i===0?2.4:1.6;ctx.strokeStyle=nd.c;ctx.shadowBlur=i===0?16:6;ctx.shadowColor=nd.c;ctx.stroke();ctx.shadowBlur=0;if(i===0){ctx.fillStyle=INK;ctx.font='600 11px JetBrains Mono, monospace';ctx.textAlign='center';ctx.fillText('PecanChat',nd.x,nd.y+3);}});
+      ctx.font='10px JetBrains Mono, monospace';ctx.textAlign='left';ctx.fillStyle='#CF8A1C';ctx.fillText('● research papers',12,H()-26);ctx.fillStyle='#2F7D43';ctx.fillText('● knowledge graph',12,H()-12);
+      raf=requestAnimationFrame(loop);}
+    raf=requestAnimationFrame(loop);return()=>{cancelAnimationFrame(raf);ro.disconnect();ro2.disconnect();};
+  },[reduce]);
+  return <canvas ref={ref} aria-label="Animated Graph-RAG network feeding the PecanChat agent."/>;
+}
+
+/* ============================ data ============================ */
+const SPECS=[['Deep Learning','var(--rust)'],['Computer Vision','var(--cyan)'],['Remote Sensing','var(--veg)'],['Agentic AI Workflows','var(--amber)']];
+const PROJECTS=[
+  {t:'Multimodal UAV-Based Stress Detection in Pecan Canopies',year:'2025',org:'University of Georgia',d:'Vegetation indices, textural features, structural metrics & 3D point clouds fused from multispectral imaging.',tags:['Multispectral UAV','3D Point Clouds','Vegetation Indices'],band:'var(--green)'},
+  {t:'Multispectral & Textural Feature Fusion for Peanut Leaf Spot Severity',year:'2025',org:'University of Georgia',d:'Genotype–environment interaction modeling for high-accuracy prediction of leaf spot severity.',tags:['Feature Fusion','G×E Modeling','Disease Severity'],band:'var(--amber)'},
+  {t:'Agentic Graph-RAG Knowledge System for Plant Disease Decision Support',year:'2025',org:'University of Georgia',d:'Explainable, field-ready decision support for plant disease in smallholder farming systems.',tags:['Graph-RAG','LLMs','Explainable AI'],band:'var(--rust)'},
+  {t:'AI for Water Quality Monitoring & Prediction in the Surma River',year:'2023',org:'Sylhet Agricultural University',d:'Pathways to sustainable riverine management through AI-driven water quality prediction.',tags:['Time-Series','Water Quality','Sustainability'],band:'var(--violet)'},
+];
+const PUBS=[
+  {n:'01',t:'Artificial Intelligence (AI) for Agricultural Sector',venue:'K. Mridha & S.M.A. Hasan — 2021 Intl. Conference on Control, Automation, Power and Signal Processing (CAPS), Jabalpur, India, pp. 1–6.',doi:'doi:10.1109/CAPS52117.2021.9730581',status:null},
+  {n:'02',t:'Multi-Modal AI Severity Classification and Temporal Monitoring of Bacterial Leaf Scorch in Pecan Orchards',venue:'S.M.A. Hasan & M.S. Mahmud.',doi:null,status:'In preparation'},
+  {n:'03',t:'PecanChat: An Agentic Graph-RAG System for Integrated Decision Support in Pecan Production',venue:'S.M.A. Hasan & M.S. Mahmud.',doi:null,status:'In preparation'},
+];
+const EXP=[
+  {role:'Graduate Research Assistant',org:'Precision Crop Protection Lab · Dept. of Plant Pathology, UGA',when:'Jun 2024 — Present',bullets:[
+    'Collected and analyzed crop imagery with DJI drones (multispectral, RGB, hyperspectral), building datasets for stress and disease monitoring.',
+    'Processed UAV imagery in Pix4D Mapper into georeferenced orthomosaics and vegetation indices for canopy health assessment.',
+    'Designed multimodal deep learning models fusing transformers and CNNs to improve disease-stress classification accuracy.',
+    'Applied remote-sensing workflows — vegetation index analysis and watershed segmentation — for spatial crop-stress mapping.',
+    'Built an intelligent chatbot drawing on research papers and a knowledge graph to support grower management decisions.',
+  ]},
+  {role:'Graduate Teaching Assistant',org:'Dept. of Plant Pathology, UGA',when:'Aug 2025 — Present',bullets:[
+    'Prepared lectures and activities for Principles and Concepts of Plant Pathology (28 undergraduates).',
+    'Designed and graded assessments to track student learning and progress.',
+    'Demonstrated lab procedures and guided students through hands-on activities.',
+  ]},
+];
+const SKILLS=[
+  {g:'Programming & Development',c:'var(--green)',items:['Python','C','MATLAB','Git / GitHub']},
+  {g:'Remote Sensing & Imaging',c:'var(--veg)',items:['Multispectral / Hyperspectral','Pix4D Mapper','QGIS','ArcGIS','Google Earth Engine']},
+  {g:'3D Point Cloud & CAD',c:'var(--amber)',items:['Point Cloud Segmentation','3D Feature Extraction','Open3D','CloudCompare','AutoCAD']},
+  {g:'Machine Learning & AI',c:'var(--rust)',items:['TensorFlow','PyTorch','Keras','OpenCV','LLMs','Deep Learning']},
+  {g:'UAV, Embedded & Hardware',c:'var(--violet)',items:['DJI Drone Platforms','Arduino','Raspberry Pi','GNSS','Soil / Ultrasonic Sensors','IoT Pipelines','Flask REST APIs']},
+];
+const EDU=[
+  {when:'Jun 2024 — Present',deg:'M.S. in Plant Pathology',sch:'College of Agricultural & Environmental Sciences, University of Georgia, USA',thesis:'Sense, Predict, Advise: An AI Decision Framework for Precision Pecan Production with Drone-Based Bacterial Leaf Scorch Analytics and an Agentic RAG Chatbot'},
+  {when:'Jan 2022 — Feb 2024',deg:'M.S. in Agricultural Construction & Environmental Engineering',sch:'Sylhet Agricultural University, Bangladesh',thesis:'Water Quality Prediction of Surma River Using Artificial Intelligence Algorithms'},
+  {when:'Jan 2017 — Jan 2022',deg:'B.S. in Agricultural Engineering',sch:'Sylhet Agricultural University, Bangladesh',thesis:'Observation on the Performance of Water Hyacinth (Eichhornia crassipes) for Domestic Wastewater Reclamation'},
+];
+const REFS=[
+  {who:'Md Sultan Mahmud, Ph.D.',what:'Assistant Professor of Precision Agriculture · Associate Editor, Journal of the ASABE · University of Georgia'},
+  {who:'Guoming Li, Ph.D.',what:'Assistant Professor, Poultry Science · Affiliated, Institute for Integrative Precision Agriculture · University of Georgia'},
+  {who:'Harald Scherm, Ph.D.',what:'Professor, Department of Plant Pathology · University of Georgia'},
+];
+const EMAIL='sh61309@uga.edu';
+const LINKEDIN='https://www.linkedin.com/in/'; // ← replace with your profile URL
+const GITHUB={user:'abulhasan121',url:'https://github.com/abulhasan121',avatar:'https://avatars.githubusercontent.com/u/140572273?v=4',
+  bio:'Graduate Research Assistant · Precision Crop Protection Lab · University of Georgia',repos:9,loc:'Athens, Georgia'};
+const REPOS=[
+  {name:'UAV-3D-Crop-Reconstruction',short:'UAV 3D Reconstruction',lang:'COLMAP · 3DGS',c:'#6A4C93',
+   d:'3D reconstruction of crop fields from UAV drone imagery using COLMAP Structure-from-Motion and 3D Gaussian Splatting for precision agriculture.',
+   tags:['SfM','3D Gaussian Splatting','Photogrammetry'],url:'https://github.com/abulhasan121/UAV-3D-Crop-Reconstruction'},
+  {name:'AgriScholar',short:'AgriScholar',lang:'Python',c:'#C0432E',
+   d:'Agricultural research intelligence — a RAG pipeline with query expansion, vector search, cross-encoder reranking and the Claude API.',
+   tags:['RAG','Reranking','LLM'],url:'https://github.com/abulhasan121/AgriScholar'},
+  {name:'Apple-Disease-vit',short:'Apple Disease ViT',lang:'Jupyter',c:'#1E8FA0',
+   d:'Apple leaf disease detection from RGB imagery with pretrained Vision Transformers (ViT-B16/B32) across a 16-configuration grid search.',
+   tags:['Vision Transformer','Grid Search','Disease ID'],url:'https://github.com/abulhasan121/Apple-Disease-vit'},
+  {name:'Satellite-Corn-Monitoring-Georgia',short:'Satellite Corn Monitor',lang:'JavaScript · GEE',c:'#5FA52A',
+   d:'GDD-anchored Sentinel-2 pipeline for in-season nitrogen-uptake monitoring and inter-annual productivity change detection in south Georgia corn.',
+   tags:['Sentinel-2','Earth Engine','Time-Series'],url:'https://github.com/abulhasan121/Satellite-Corn-Monitoring-Georgia'},
+  {name:'Smart-Irrigation-Digital-Twin',short:'Irrigation Digital Twin',lang:'Python · ROS 2',c:'#CF8A1C',
+   d:'A ROS 2 + Gazebo Harmonic smart-farm digital twin simulating soil-moisture sensing and automated irrigation control across crop zones.',
+   tags:['ROS 2','Gazebo','Digital Twin'],url:'https://github.com/abulhasan121/Smart-Irrigation-Digital-Twin'},
+  {name:'Corn-Root-Phenotyping',short:'Corn Root Phenotyping',lang:'Jupyter',c:'#2F7D43',
+   d:'Automated pipeline extracting corn-root architectural traits — Root Top Angle, surface-area metrics, quality control and parameter sensitivity.',
+   tags:['Phenotyping','Image Analysis','Trait Extraction'],url:'https://github.com/abulhasan121/Corn-Root-Phenotyping'},
+];
+const TABS=[['field','Field'],['sensing','Sensing'],['ai','AI Systems'],['research','Research'],['code','Open Source'],['profile','Profile']];
+
+/* ============================ tab screens ============================ */
+function FieldTab({reduce}){
+  const onStats=useCallback(({ndvi})=>{const el=document.getElementById('ndviReadout');if(el)el.textContent=ndvi.toFixed(3);},[]);
+  return(
+    <div className="screen"><div className="wrap">
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <div className="eyebrow">Precision Agricultural Engineering</div>
+          <h1>Shah Md Abul&nbsp;Hasan</h1>
+          <p className="lede">Precision agricultural engineering student specialized in <b>deep learning</b>, <b>computer vision</b>, <b>remote sensing</b>, and <b>agentic AI workflows</b> — turning drone imagery and 3D canopy structure into field-ready decisions for crop disease.</p>
+          <div className="ramp-strip"/><div className="ramp-lbl"><span>Stressed</span><span>Vegetation Index</span><span>Healthy</span></div>
+          <div className="badges">{SPECS.map(([l,c])=><div className="badge" key={l}><i style={{background:c}}/>{l}</div>)}</div>
+          <div className="readout">
+            <span><b>LOC</b> Athens, Georgia, USA</span>
+            <span><b>ROLE</b> Graduate Research Assistant, UGA</span>
+            <span><b>SEEKING</b> PhD positions, precision agriculture</span>
+          </div>
+          <div className="cta-row">
+            <a className="btn btn-pri" href={`mailto:${EMAIL}`}>Get in touch</a>
+            <a className="btn btn-ghost" href={GITHUB.url} target="_blank" rel="noopener">GitHub</a>
+            <a className="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <MultispectralViewer reduce={reduce} onStats={onStats}/>
+      </div>
+      <div className="about-grid">
+        <Reveal>
+          <p>I'm a <b>precision agricultural engineering student</b> specialized in <b>deep learning</b>, <b>computer vision</b>, <b>remote sensing</b>, and <b>agentic AI workflows</b> — sensing crop stress before it's visible to the eye and translating that signal into decisions a grower can act on.</p>
+          <p>In the Precision Crop Protection Lab at UGA, I fly DJI drones over pecan and peanut canopies, process multispectral imagery into vegetation indices and 3D point clouds, and build multimodal deep learning models that fuse spectral, textural, and structural cues to classify disease severity.</p>
+          <p>Alongside the sensing work, I design <b>agentic Graph-RAG systems</b> — explainable AI assistants that draw on the literature and knowledge graphs to deliver field-ready disease-management advice.</p>
+        </Reveal>
+        <Reveal delay={120}><div className="focus-card"><h4>Research Focus</h4><ul>
+          <li><span>01</span> UAV multispectral & hyperspectral sensing</li>
+          <li><span>02</span> Multimodal deep learning for disease detection</li>
+          <li><span>03</span> 3D point-cloud canopy structural analysis</li>
+          <li><span>04</span> Agentic LLM / Graph-RAG decision support</li>
+          <li><span>05</span> Field-ready precision crop protection</li>
+        </ul></div></Reveal>
+      </div>
+    </div></div>
+  );
+}
+function SensingTab({reduce}){
+  return(
+    <div className="screen"><div className="wrap">
+      <div className="sec-head"><span className="idx">/ sensing</span><h2>Seeing stress before the eye can</h2></div>
+      <p className="lead-p">Drones capture far more than a photo. Across the visible and near-infrared spectrum, a stressed plant betrays itself — its reflectance curve shifts long before symptoms appear. These instruments show how that signal is captured and structured.</p>
+      <div className="demo-grid">
+        <Reveal><SpectralSignature reduce={reduce}/></Reveal>
+        <Reveal delay={100}>
+          <div className="demo-card">
+            <div className="demo-head"><h3>3D Canopy Point Cloud</h3><span className="demo-tag">drag to orbit</span></div>
+            <div className="demo-canvas sq"><PointCloudCanopy reduce={reduce}/></div>
+            <div className="demo-hint">Per-tree photogrammetry — trunk, branching, and foliage reconstructed as points. <b>Stressed crowns shift toward violet.</b></div>
+          </div>
+        </Reveal>
+      </div>
+    </div></div>
+  );
+}
+function AITab({reduce}){
+  return(
+    <div className="screen"><div className="wrap">
+      <div className="sec-head"><span className="idx">/ ai systems</span><h2>From pixels to decisions</h2></div>
+      <p className="lead-p">Raw imagery is only the start. A multimodal network fuses spectral, thermal, and structural cues into a severity call — and an agentic layer turns that into advice a grower can read and trust.</p>
+      <div className="demo-grid">
+        <Reveal>
+          <div className="demo-card">
+            <div className="demo-head"><h3>Multimodal Fusion Network</h3><span className="demo-tag">live · schematic</span></div>
+            <div className="demo-canvas wide"><FusionNetwork reduce={reduce}/></div>
+            <div className="demo-hint">RGB, multispectral, thermal & 3D points → CNN encoders → <b>transformer fusion</b> → disease severity classes.</div>
+          </div>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="demo-card">
+            <div className="demo-head"><h3>Agentic Graph-RAG</h3><span className="demo-tag">live</span></div>
+            <div className="demo-canvas wide"><GraphRAG reduce={reduce}/></div>
+            <div className="demo-hint">PecanChat retrieves from papers and a knowledge graph. <b>Pulses are retrieved evidence flowing to the agent.</b></div>
+          </div>
+        </Reveal>
+      </div>
+    </div></div>
+  );
+}
+
+/* ============ GitHub repo constellation ============ */
+function RepoConstellation({reduce}){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const cv=ref.current;if(!cv)return;const ctx=cv.getContext('2d');
+    function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ctx.setTransform(d,0,0,d,0,0);}
+    size();const ro=new ResizeObserver(size);ro.observe(cv);
+    const avatar=new Image();let avatarOK=false;avatar.onload=()=>{avatarOK=true;};avatar.src=GITHUB.avatar;
+    const N=REPOS.length;
+    const base=REPOS.map((r,i)=>({...r,ang:(i/N)*Math.PI*2-Math.PI/2}));
+    const W=()=>cv.clientWidth,H=()=>cv.clientHeight;
+    let pulses=[],raf,last=performance.now(),acc=0,rot=0;
+    const mouse={x:-999,y:-999,inside:false};
+    function positions(){const cx=W()/2,cy=H()/2;const rx=Math.min(W()*0.40,380),ry=Math.min(H()*0.40,210);
+      return base.map(n=>{const a=n.ang+rot;return{...n,x:cx+Math.cos(a)*rx,y:cy+Math.sin(a)*ry};});}
+    function nearest(mx,my,pos){let best=-1,bd=30;pos.forEach((p,i)=>{const d=Math.hypot(mx-p.x,my-p.y);if(d<bd){bd=d;best=i;}});return best;}
+    function onMove(e){const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.inside=true;}
+    function onLeave(){mouse.inside=false;mouse.x=-999;mouse.y=-999;cv.style.cursor='default';}
+    function onClick(){const pos=positions();const h=nearest(mouse.x,mouse.y,pos);if(h>=0)window.open(pos[h].url,'_blank','noopener');}
+    function onTouch(e){const r=cv.getBoundingClientRect();const tp=e.touches[0]||e.changedTouches[0];if(!tp)return;const mx=tp.clientX-r.left,my=tp.clientY-r.top;const pos=positions();const h=nearest(mx,my,pos);if(h>=0)window.open(pos[h].url,'_blank','noopener');}
+    cv.addEventListener('mousemove',onMove);cv.addEventListener('mouseleave',onLeave);cv.addEventListener('click',onClick);cv.addEventListener('touchstart',onTouch,{passive:true});
+    function spawn(){const i=Math.floor(Math.random()*N);pulses.push({i,t:0,sp:0.011+Math.random()*0.012,dir:Math.random()<0.55?1:-1});}
+    function tooltip(p){const l1=p.name,l2=p.lang+'  ·  open ↗';
+      ctx.font='600 11px JetBrains Mono, monospace';const w1=ctx.measureText(l1).width;
+      ctx.font='10px JetBrains Mono, monospace';const w2=ctx.measureText(l2).width;
+      const bw=Math.max(w1,w2)+30,bh=42;let bx=p.x-bw/2,by=p.y-bh-24;
+      bx=Math.max(8,Math.min(W()-bw-8,bx));by=Math.max(8,by);
+      roundRect(ctx,bx,by,bw,bh,9);ctx.fillStyle='rgba(255,255,255,.98)';ctx.shadowBlur=20;ctx.shadowColor='rgba(30,70,40,.28)';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=1;ctx.strokeStyle=hexA(p.c,.55);ctx.stroke();
+      ctx.beginPath();ctx.arc(bx+13,by+16,3.5,0,Math.PI*2);ctx.fillStyle=p.c;ctx.fill();
+      ctx.textAlign='left';ctx.font='600 11px JetBrains Mono, monospace';ctx.fillStyle='#11180F';ctx.fillText(l1,bx+23,by+19);
+      ctx.font='10px JetBrains Mono, monospace';ctx.fillStyle='rgba(76,90,78,.95)';ctx.fillText(l2,bx+13,by+33);}
+    function loop(now){const dt=Math.min(40,now-last);last=now;
+      const hov=mouse.inside?nearest(mouse.x,mouse.y,positions()):-1;cv.style.cursor=hov>=0?'pointer':'default';
+      if(!reduce&&hov<0)rot+=dt*0.00006;
+      const pos=positions(),cx=W()/2,cy=H()/2;ctx.clearRect(0,0,W(),H());
+      pos.forEach((p,i)=>{const on=hov===i;const g=ctx.createLinearGradient(cx,cy,p.x,p.y);g.addColorStop(0,'rgba(17,24,15,.05)');g.addColorStop(1,hexA(p.c,on?.6:.3));
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(p.x,p.y);ctx.strokeStyle=g;ctx.lineWidth=on?2.4:1.3;ctx.stroke();});
+      if(!reduce){acc+=dt;if(acc>400){acc=0;spawn();}}
+      pulses=pulses.filter(pl=>{pl.t+=pl.sp*(dt/16);const p=pos[pl.i];const t=pl.dir>0?pl.t:1-pl.t;const x=cx+(p.x-cx)*t,y=cy+(p.y-cy)*t;
+        ctx.beginPath();ctx.arc(x,y,2.7,0,Math.PI*2);ctx.fillStyle=p.c;ctx.shadowBlur=10;ctx.shadowColor=p.c;ctx.fill();ctx.shadowBlur=0;return pl.t<1;});
+      pos.forEach((p,i)=>{const on=hov===i;const rad=on?15:11;
+        ctx.beginPath();ctx.arc(p.x,p.y,rad+(on?9:5),0,Math.PI*2);ctx.fillStyle=hexA(p.c,on?.2:.1);ctx.fill();
+        ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=on?2.6:2;ctx.strokeStyle=p.c;ctx.shadowBlur=on?18:6;ctx.shadowColor=p.c;ctx.stroke();ctx.shadowBlur=0;
+        ctx.beginPath();ctx.arc(p.x,p.y,on?5:4,0,Math.PI*2);ctx.fillStyle=p.c;ctx.fill();
+        ctx.font=(on?'600 ':'')+'10px JetBrains Mono, monospace';ctx.textAlign='center';ctx.fillStyle=on?'#11180F':'rgba(76,90,78,.92)';
+        const ly=p.y>cy?p.y+rad+15:p.y-rad-9;ctx.fillText(p.short,p.x,ly);});
+      const crad=Math.max(26,Math.min(40,Math.min(W(),H())*0.09));const pp=1+(reduce?0:Math.sin(now/600)*0.045);
+      ctx.beginPath();ctx.arc(cx,cy,(crad+9)*pp,0,Math.PI*2);ctx.fillStyle='rgba(47,125,67,.10)';ctx.fill();
+      ctx.save();ctx.beginPath();ctx.arc(cx,cy,crad,0,Math.PI*2);ctx.closePath();ctx.clip();
+      if(avatarOK){ctx.drawImage(avatar,cx-crad,cy-crad,crad*2,crad*2);}else{ctx.fillStyle='#2F7D43';ctx.fillRect(cx-crad,cy-crad,crad*2,crad*2);ctx.fillStyle='#fff';ctx.font='600 18px JetBrains Mono, monospace';ctx.textAlign='center';ctx.fillText('SH',cx,cy+6);}
+      ctx.restore();
+      ctx.beginPath();ctx.arc(cx,cy,crad,0,Math.PI*2);ctx.lineWidth=2.6;ctx.strokeStyle='#2F7D43';ctx.shadowBlur=14;ctx.shadowColor='rgba(47,125,67,.6)';ctx.stroke();ctx.shadowBlur=0;
+      ctx.font='600 11px JetBrains Mono, monospace';ctx.textAlign='center';ctx.fillStyle='#11180F';ctx.fillText('@'+GITHUB.user,cx,cy+crad+18);
+      if(hov>=0)tooltip(pos[hov]);
+      raf=requestAnimationFrame(loop);}
+    raf=requestAnimationFrame(loop);
+    return()=>{cancelAnimationFrame(raf);ro.disconnect();cv.removeEventListener('mousemove',onMove);cv.removeEventListener('mouseleave',onLeave);cv.removeEventListener('click',onClick);cv.removeEventListener('touchstart',onTouch);};
+  },[reduce]);
+  return <canvas ref={ref} aria-label="Interactive constellation of GitHub repositories orbiting the profile avatar. Hover a node and click to open the repository."/>;
+}
+
+function CodeTab({reduce}){
+  return(
+    <div className="screen"><div className="wrap">
+      <div className="sec-head"><span className="idx">/ open source</span><h2>Code in the open</h2></div>
+      <p className="lead-p">Every research idea ends up as runnable code — drone photogrammetry, satellite pipelines, vision transformers, retrieval systems, and robotics digital twins. Here's the work, live from GitHub.</p>
+      <Reveal>
+        <a className="gh-bar" href={GITHUB.url} target="_blank" rel="noopener">
+          <img className="gh-ava" src={GITHUB.avatar} alt="Shah Md Abul Hasan GitHub avatar"/>
+          <div className="gh-id">
+            <h3>Shah Md Abul Hasan</h3>
+            <div className="handle">@{GITHUB.user}</div>
+            <p>{GITHUB.bio}</p>
+          </div>
+          <div className="gh-stats">
+            <span className="gh-stat"><b>{GITHUB.repos}</b> repositories</span>
+            <span className="gh-stat">◴ {GITHUB.loc}</span>
+            <span className="gh-stat gh-cta">Visit GitHub ↗</span>
+          </div>
+        </a>
+      </Reveal>
+      <Reveal delay={80}>
+        <div className="const-frame">
+          <RepoConstellation reduce={reduce}/>
+          <div className="const-cap">hover a node · <b>click to open the repo ↗</b></div>
+        </div>
+      </Reveal>
+      <div className="repo-grid">
+        {REPOS.map((r,i)=>(
+          <Reveal key={r.name} delay={i*70}>
+            <a className="repo-card" href={r.url} target="_blank" rel="noopener" style={{'--rc':r.c}}>
+              <div className="repo-band"/>
+              <div className="repo-body">
+                <div className="repo-top"><h3>{r.short}</h3><span className="repo-lang"><i/>{r.lang}</span></div>
+                <p className="repo-desc">{r.d}</p>
+                <div className="repo-tags">{r.tags.map(t=><span className="rtag" key={t}>{t}</span>)}</div>
+                <div className="repo-foot"><span className="repo-slug">{r.name}</span><span className="repo-go">View repository ↗</span></div>
+              </div>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </div></div>
+  );
+}
+function ResearchTab(){
+  return(
+    <div className="screen"><div className="wrap">
+      <div className="sec-head"><span className="idx">/ research</span><h2>Projects</h2></div>
+      <div className="proj">{PROJECTS.map((p,i)=>(
+        <Reveal key={i} delay={i*60}><article className="proj-card">
+          <div className="proj-band" style={{background:p.band}}/>
+          <div><h3>{p.t}</h3><div className="meta">{p.org}</div>
+            <p style={{margin:'10px 0 0',color:'var(--ink-soft)',fontSize:15}}>{p.d}</p>
+            <div className="tags">{p.tags.map(t=><span className="tag" key={t}>{t}</span>)}</div>
+          </div><div className="proj-year">{p.year}</div>
+        </article></Reveal>
+      ))}</div>
+      <div style={{marginTop:54}}/>
+      <div className="sec-head"><span className="idx">/ publications</span><h2>Publications</h2></div>
+      {PUBS.map(p=>(<Reveal key={p.n}><div className="pub-item">
+        <div className="pub-num">{p.n}</div>
+        <div><h3>{p.t}{p.status&&<span className="pill">{p.status}</span>}</h3><p className="venue">{p.venue}</p>{p.doi&&<span className="doi">{p.doi}</span>}</div>
+      </div></Reveal>))}
+    </div></div>
+  );
+}
+function ProfileTab(){
+  return(
+    <div className="screen"><div className="wrap">
+      <div className="sec-head"><span className="idx">/ experience</span><h2>Experience</h2></div>
+      {EXP.map((e,i)=>(<Reveal key={i} delay={i*70}><div className="exp-card">
+        <div className="exp-top"><h3>{e.role}</h3><span className="when">{e.when}</span></div>
+        <div className="org">{e.org}</div><ul>{e.bullets.map((b,j)=><li key={j}>{b}</li>)}</ul>
+      </div></Reveal>))}
+      <div style={{marginTop:54}}/>
+      <div className="sec-head"><span className="idx">/ skills</span><h2>Technical Skills</h2></div>
+      <div className="skill-grid">{SKILLS.map((s,i)=>(
+        <Reveal key={s.g} delay={i*50}><div className="skill-card"><h4><i style={{background:s.c}}/>{s.g}</h4><div className="chips">{s.items.map(it=><span className="chip" key={it}>{it}</span>)}</div></div></Reveal>
+      ))}</div>
+      <div style={{marginTop:54}}/>
+      <div className="sec-head"><span className="idx">/ education</span><h2>Education</h2></div>
+      {EDU.map((e,i)=>(<Reveal key={i} delay={i*60}><div className="edu-item">
+        <div className="edu-when">{e.when}</div><div><h3>{e.deg}</h3><p className="sch">{e.sch}</p><p className="thesis"><b>Thesis</b>{e.thesis}</p></div>
+      </div></Reveal>))}
+      <div className="two" style={{marginTop:36}}>
+        <Reveal><div className="mini-card"><h4>Awards & Affiliations</h4>
+          <div className="row"><b>2022</b> National Science & Technology Fellowship — Ministry of Science & Technology, Bangladesh</div>
+          <div className="row">Member · ASABE</div><div className="row">Member · ASHS</div>
+          <div className="row">Member · Integrative Precision Agriculture Student Club, UGA</div>
+        </div></Reveal>
+        <Reveal delay={100}><div className="mini-card"><h4>References</h4>
+          {REFS.map(r=>(<div className="row" key={r.who} style={{flexDirection:'column',gap:3}}>
+            <span className="ref-card"><span className="who">{r.who}</span></span><span className="ref-card"><span className="what">{r.what}</span></span>
+          </div>))}
+          <div className="row" style={{color:'var(--ink-dim)',fontSize:12.5}}>Full contact details available on request.</div>
+        </div></Reveal>
+      </div>
+      <div className="contact"><Reveal>
+        <div className="eyebrow" style={{display:'block',marginBottom:14}}>Let's talk research</div>
+        <h2>Open to PhD opportunities<br/>in precision agriculture.</h2>
+        <p>If my work on drone-based crop sensing and agentic AI fits your lab, I'd be glad to share more — datasets, code, or a conversation.</p>
+        <div className="cta-row">
+          <a className="btn btn-pri" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a className="btn btn-ghost" href="tel:+17064610228">+1 706 461 0228</a>
+          <a className="btn btn-ghost" href={GITHUB.url} target="_blank" rel="noopener">GitHub</a>
+          <a className="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </Reveal></div>
+    </div></div>
+  );
+}
+
+/* ============================ app ============================ */
+function App(){
+  const reduce=useReducedMotion();const[tab,setTab]=useState('field');
+  const go=useCallback((t)=>{setTab(t);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});},[reduce]);
+  return(
+    <React.Fragment>
+      <nav className="nav">
+        <a href="#" onClick={e=>{e.preventDefault();go('field');}} className="brand">Shah <b>Hasan</b></a>
+        <div className="tabs">{TABS.map(([id,l])=>(<button key={id} className={`tab ${tab===id?'on':''}`} onClick={()=>go(id)}><i/>{l}</button>))}</div>
+      </nav>
+      {tab==='field'&&<FieldTab reduce={reduce}/>}
+      {tab==='sensing'&&<SensingTab reduce={reduce}/>}
+      {tab==='ai'&&<AITab reduce={reduce}/>}
+      {tab==='code'&&<CodeTab reduce={reduce}/>}
+      {tab==='research'&&<ResearchTab/>}
+      {tab==='profile'&&<ProfileTab/>}
+      <footer>© {new Date().getFullYear()} Shah Md Abul Hasan · Athens, GA · Built with React + Three.js</footer>
+    </React.Fragment>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
